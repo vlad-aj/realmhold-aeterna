@@ -9831,9 +9831,9 @@ function ubOne(k,d){const b=UBAL[k];if(!b||!d||d._ub||typeof d!='object'||!(d.hp
 function ubTab(T){for(const k in T)ubOne(k,T[k])}
 function ubAll(){ubTab(UD);ubTab(EN);for(const f in AIDB){ubTab(AIDB[f].ud);if(AIDB[f].ux)ubTab(AIDB[f].ux)}}
 // tiempo real: fuerza de las tropas de cada facción, ajustada con cientos de partidas completas entre computadoras
-const RTSK={"esq":1.17,"eye":0.999,"mar":0.709,"mit_azt":0.923,"mit_egi":0.962,"mit_gri":1.053,"mit_jap":0.938,"mit_nor":1.081,"noc":1.41,"orc":0.951,"ray":1.068,"set":0.889};
+const RTSK={"esq":1.188,"eye":1.001,"mar":0.718,"mit_azt":0.92,"mit_egi":0.968,"mit_gri":1.051,"mit_jap":0.932,"mit_nor":1.072,"noc":1.395,"orc":0.955,"ray":1.082,"set":0.87};
 // defensa por oleadas: tus tropas según tu facción, y cuántos enemigos trae cada facción atacante
-const WVP={"eye":1.079,"orc":0.77,"ray":1.119,"noc":1.333,"esq":1.478,"mit_egi":0.74,"mit_azt":1.05,"mit_nor":0.864,"mit_jap":1.127,"mit_gri":1.035,"set":0.888,"mar":0.786},WVE={"eye":0.667,"orc":2.229,"ray":0.55,"noc":1.359,"esq":0.573,"mit_egi":1.161,"mit_azt":1.048,"mit_nor":1.035,"mit_jap":1.17,"mit_gri":1.19,"set":1.906,"mar":0.469};
+const WVP={"eye":1.07,"orc":0.75,"ray":1.141,"noc":1.375,"esq":1.5,"mit_egi":0.7,"mit_azt":1.05,"mit_nor":0.837,"mit_jap":1.089,"mit_gri":1.125,"set":0.876,"mar":0.792},WVE={"eye":0.721,"orc":2.5,"ray":0.5,"noc":1.45,"esq":0.502,"mit_egi":1.161,"mit_azt":1.079,"mit_nor":1.078,"mit_jap":1.177,"mit_gri":1.18,"set":1.899,"mar":0.416};
 // las Criaturas de la noche solo tienen cuatro cuarteles: en tiempo real cada uno da más tropas
 if(R3)for(const b of [AIDB.noc&&AIDB.noc.bd,PF=='noc'?BD:null])if(b&&b.guec&&b.fusc){b.guec.cap=[2,3,4];b.fusc.cap=[3,4,6];b.arqc.cap=[5,7,8]}
 ubAll();{const m0=mkU;mkU=function(t,d,k,x,z,l){const u=m0(t,d&&!d._ub&&UBAL[k]?ubOne(k,d):d,k,x,z,l);if(R3&&UBAL[k]){const v=RTSK[twKU(k)]||1;u.mhp*=v;u.hp=u.mhp;u.dmg*=v}else if(BC&&!RTS&&!BC.edit&&!t&&UBAL[k]){const v=WVP[twKU(k)]||1;u.mhp*=v;u.hp=u.mhp;u.dmg*=v}return u}}
@@ -10509,7 +10509,7 @@ function twUI(){const W=WMAP,F=CS.F[CS.fac],N=twNet(CS.fac),n=twOwned(CS.fac).le
 
 nSeed('ptb');
 // ================= batallas 3D de la gran estrategia: despliegue, regimientos, asaltos con murallas, defensa y campo abierto
-const TWKF={set:1.011,mit_gri:1.056,eye:0.96,mit_nor:1.013,mit_jap:1.085,esq:1.005,mit_azt:0.968,ray:0.951,orc:0.969,mit_egi:0.966,noc:0.968,mar:1.059};// ajuste para que la misma fuerza pelee igual en cualquier facción
+const TWKF={eye:0.935,mit_egi:0.972,mit_gri:1.077,mit_jap:1.068,esq:1.009,mit_azt:0.979,ray:0.933,orc:0.975,set:1.048,mit_nor:1.015,mar:1.052,noc:0.951};// ajuste para que la misma fuerza pelee igual en cualquier facción
 const TWHPM=10;// las batallas duran varios minutos, para que los refuerzos y el ánimo cuenten
 let TBT=null;const _ku={};function twKU(k){if(!_ku[k]){_ku[k]='eye';for(const q in AIDB)if(AIDB[q].ud[k]&&q!='x'){_ku[k]=q;break}}return _ku[k]}
 function twFight(bt){const B=twFightCfg(bt);cSave();STO.set('bastion_battle',B);rld()}
